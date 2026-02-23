@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+  <link rel="stylesheet" href="stylesheet.css" />
+  <head>
+    <title>Scientific Notation Checker</title>
+  </head>
+  <body>
+    <canvas id="snow"></canvas>
+
+    <!-- MENU -->
+    <div class="menu">
+      <div class="menu-item">
+        <button onclick="toggleMenu('fileMenu')">File</button>
+        <div class="dropdown" id="fileMenu">
+          <button onclick="saveResult()">Save</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button onclick="toggleMenu('editMenu')">Edit</button>
+        <div class="dropdown" id="editMenu">
+          <button onclick="clearAll()">Clear</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button onclick="toggleMenu('runMenu')">Run</button>
+        <div class="dropdown" id="runMenu">
+          <button onclick="checkScientific()">Check</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <button onclick="showAbout()">About Us</button>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+      <h1>Scientific Notation Checker</h1>
+      <p>Format: ax10^n (contoh: 3x10^5)</p>
+
+      <input
+        type="text"
+        id="numberInput"
+        placeholder="Masukkan angka scientific..." />
+      <br />
+      <button class="check-btn" onclick="checkScientific()">Check</button>
+
+      <div id="result"></div>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="aboutModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeAbout()">&times;</span>
+        <h2>About This Project</h2>
+        <hr />
+        <p><b>Nama:</b><br />Christian Yeheskiel Matthew Hahamu</p>
+        <p><b>NIM:</b><br />241011060068</p>
+      </div>
+    </div>
+
+    <script>
+      /* MENU */
+      function toggleMenu(id) {
+        closeAllMenus();
+        document.getElementById(id).style.display = "block";
+      }
+
+      function closeAllMenus() {
+        document.getElementById("fileMenu").style.display = "none";
+        document.getElementById("editMenu").style.display = "none";
+        document.getElementById("runMenu").style.display = "none";
+      }
+
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".menu-item")) {
+          closeAllMenus();
+        }
+      });
+
+      /* SCIENTIFIC CHECK */
+      function checkScientific() {
+        let input = document.getElementById("numberInput").value.trim();
+        let pattern = /^[+-]?(\d+(\.\d+)?)x10\^[+-]?\d+$/i;
+
+        if (pattern.test(input)) {
+          document.getElementById("result").innerHTML =
+            "Result = Yes, it is a scientific number";
+          document.getElementById("result").style.color = "#00ffcc";
+        } else {
+          document.getElementById("result").innerHTML =
+            "Result = No, it is not a scientific number";
+          document.getElementById("result").style.color = "#ff6b6b";
+        }
+      }
+
+      function clearAll() {
+        document.getElementById("numberInput").value = "";
+        document.getElementById("result").innerHTML = "";
+      }
+
+      function saveResult() {
+        let input = document.getElementById("numberInput").value;
+        let result = document.getElementById("result").innerText;
+
+        if (result === "") {
+          alert("Belum ada hasil untuk disimpan!");
+          return;
+        }
+
+        let data = "Input: " + input + "\n" + result;
+        let blob = new Blob([data], { type: "text/plain" });
+        let link = document.createElement("a");
+
+        link.href = URL.createObjectURL(blob);
+        link.download = "scientific_result.txt";
+        link.click();
+      }
+
+      function showAbout() {
+        document.getElementById("aboutModal").style.display = "block";
+      }
+
+      function closeAbout() {
+        document.getElementById("aboutModal").style.display = "none";
+      }
+
+      /* SNOW EFFECT */
+      const canvas = document.getElementById("snow");
+      const ctx = canvas.getContext("2d");
+
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      let snowflakes = [];
+
+      for (let i = 0; i < 100; i++) {
+        snowflakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 4 + 1,
+          speed: Math.random() * 1 + 0.5,
+        });
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        for (let i = 0; i < snowflakes.length; i++) {
+          let f = snowflakes[i];
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2, true);
+        }
+        ctx.fill();
+        moveSnow();
+      }
+
+      function moveSnow() {
+        for (let i = 0; i < snowflakes.length; i++) {
+          let f = snowflakes[i];
+          f.y += f.speed;
+          if (f.y > canvas.height) {
+            f.y = 0;
+            f.x = Math.random() * canvas.width;
+          }
+        }
+      }
+
+      setInterval(drawSnow, 25);
+    </script>
+  </body>
+</html>

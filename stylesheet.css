@@ -1,0 +1,138 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1f3a;
+  color: white;
+  overflow: hidden;
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+
+.menu {
+  background-color: #07152b;
+  display: flex;
+  position: relative;
+  z-index: 2;
+}
+
+.menu-item {
+  position: relative;
+}
+
+.menu-item button {
+  background: none;
+  border: none;
+  color: white;
+  padding: 14px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.menu-item button:hover {
+  background-color: #123a6b;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  background-color: pink;
+  color: black;
+  min-width: 120px;
+  border-radius: 5px;
+  top: 48px;
+  left: 0;
+  z-index: 100;
+}
+
+.dropdown button {
+  width: 100%;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  background-color: pink;
+}
+
+.dropdown button:hover {
+  background-color: pink;
+}
+
+.container {
+  text-align: center;
+  margin-top: 120px;
+  position: relative;
+  z-index: 2;
+}
+
+input {
+  padding: 12px;
+  width: 350px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+}
+
+.check-btn {
+  margin-top: 15px;
+  padding: 10px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  background-color: #1e90ff;
+  color: white;
+}
+
+.check-btn:hover {
+  background-color: #187bcd;
+}
+
+#result {
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  padding-top: 150px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 3;
+}
+
+.modal-content {
+  background: white;
+  color: black;
+  margin: auto;
+  padding: 30px;
+  width: 350px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.close {
+  float: right;
+  font-size: 22px;
+  cursor: pointer;
+}
